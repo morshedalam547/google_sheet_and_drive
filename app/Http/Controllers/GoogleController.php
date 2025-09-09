@@ -63,10 +63,10 @@ class GoogleController extends Controller
     public function uploadPDF(Request $request)
     {
         $request->validate([
-            'name'  => 'required|string',
+            'name' => 'required|string',
             'email' => 'required|email',
             'phone' => 'required|string',
-            'pdf'   => 'nullable|file|mimes:pdf|max:2048',
+            'pdf' => 'nullable|file|mimes:pdf|max:2048',
         ]);
 
         // check token again
@@ -115,14 +115,16 @@ class GoogleController extends Controller
         $sheetService = new GoogleSheets($this->client);
         $sheetId = env('GOOGLE_SHEET_ID');
 
-        $values = [[
-            $request->name,
-            $request->email,
-            $request->phone,
-                    date('Y-m-d h:i:s A'),
+        $values = [
+            [
+                $request->name,
+                $request->email,
+                $request->phone,
+                date('Y-m-d h:i:s A'),
 
-            $fileLink ? '=HYPERLINK("' . $fileLink . '","' . $fileName . '")' : ''
-        ]];
+                $fileLink ? '=HYPERLINK("' . $fileLink . '","' . $fileName . '")' : ''
+            ]
+        ];
 
         $body = new ValueRange(['values' => $values]);
         $sheetService->spreadsheets_values->append(
